@@ -10,8 +10,8 @@ All operations return status + file paths created.
 Detect source type using these signals, then route to appropriate workflow:
 
 ### 1. CMS Content
-**URL Patterns**: `*.sanity.studio/*`, `app.contentful.com/*`, `*/wp-admin/*`
-**Natural Language**: "from my CMS", "in Sanity", "our Contentful", "WordPress content"
+**URL Patterns**: `*.sanity.studio/*`, `app.contentful.com/*`, `*/wp-admin/*`, `*.substack.com/*`
+**Natural Language**: "from my CMS", "in Sanity", "our Contentful", "WordPress content", "my Substack", "our newsletter", "from Substack"
 **Action**: → CMS Workflow
 
 ### 2. Single Web Page
@@ -470,4 +470,29 @@ Claude:
   - kurt content fetch --with-status NOT_FETCHED --background --priority 5
 - Says: "Mapped 150 articles from Sanity. Fetching relevant ones in background for your {project_goal}. What would you like to work on first?"
 ```
-in
+
+**Example 4: Substack Newsletter Import**
+```
+User: "Import my Substack newsletters from acme.substack.com"
+
+Claude:
+- Detects: CMS content (Substack)
+- Checks: kurt integrations cms status --platform substack
+- If not configured: "I see you're using Substack. Set it up now? Takes 2 minutes."
+  - kurt integrations cms onboard --platform substack
+- Action: Map + fetch newsletters
+  - kurt content map cms --platform substack --instance acme
+  - kurt content fetch --with-status NOT_FETCHED --priority 5 --background
+- Says: "Mapped 45 newsletters from your Substack. Fetching in background. These can be used as style examples or repurposed into other formats."
+```
+
+**Example 5: Publish to Substack**
+```
+User: "Publish this newsletter draft to Substack"
+
+Claude:
+- Checks: kurt integrations cms status --platform substack
+- Action: Publish as draft
+  - kurt integrations cms publish --file projects/weekly-update/drafts/newsletter-2025-01-15.md --platform substack --content-type newsletter
+- Says: "✓ Created draft in Substack. Review and publish from your Substack dashboard: https://acme.substack.com/publish"
+```

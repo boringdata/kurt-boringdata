@@ -82,9 +82,10 @@ Kurt provides the following default format templates (see `kurt/templates/format
 - Web pages: product pages, solution pages, homepage, integration pages
 - Product documentation, tutorials or guides
 - Blog posts (eg thought leadership)
-- Product update newsletters 
+- Product update newsletters
+- Substack newsletters
 - Social media posts
-- Explainer video scripts 
+- Explainer video scripts
 - Podcast interview plans
 - Drip marketing emails
 - Marketing emails  
@@ -129,7 +130,7 @@ Optionally collect user feedback to improve Kurt's output quality. See `.claude/
 Don't ask too frequently - not after every edit, and not more than once per session.
 
 ## CMS Integration
-Kurt supports CMS integrations for reading and publishing content. Currently only Sanity is supported; Contentful and WordPress are coming soon.
+Kurt supports CMS integrations for reading and publishing content. Supported platforms: Sanity, Substack. Coming soon: Contentful, WordPress.
 
 **Reading from CMS:**
 - Check configuration: `kurt integrations cms status`
@@ -141,9 +142,18 @@ Kurt supports CMS integrations for reading and publishing content. Currently onl
 Periodically update sources to discover new or modified content. See the "Updating Existing Sources" section in `.claude/instructions/add-source.md` for the workflow.
 
 **Publishing to CMS:**
-- Publish as draft: `kurt integrations cms publish --file {path} --content-type {type}`
+- Publish as draft: `kurt integrations cms publish --file {path} --content-type {type} --platform {platform}`
 - IMPORTANT: Kurt only creates drafts, never publishes to live status
-- User must review and publish manually in CMS 
+- User must review and publish manually in CMS/platform dashboard
+
+**Platform-specific notes:**
+
+| Platform | Content Types | Audience Options |
+|----------|--------------|------------------|
+| Sanity | Any schema-defined type | N/A |
+| Substack | newsletter, podcast_note, thread | everyone, paid, founding |
+| Contentful | Any content model (coming soon) | N/A |
+| WordPress | post, page (coming soon) | N/A | 
 
 ## Analytics Integration
 Kurt can analyze web analytics to assist with project planning and content performance analysis (currently supports PostHog).
